@@ -1,0 +1,18 @@
+# Node
+node_modules/
+dist/
+
+# Java
+target/
+*.class
+*.log
+
+# OS
+.DS_Store
+
+# Env
+.env
+
+# IDE
+.vscode/
+.idea/

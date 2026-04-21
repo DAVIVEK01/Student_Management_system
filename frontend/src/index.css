@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ink-950 text-ink-100 font-sans;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-500;
+  }
+}
+
+@layer components {
+  /* Card styles */
+  .card {
+    @apply bg-ink-900 border border-ink-800 rounded-2xl;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-ink-700 hover:shadow-lg hover:shadow-black/20;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full bg-ink-800 border border-ink-700 rounded-xl px-4 py-3 text-ink-100 placeholder-ink-500
+           focus:outline-none focus:border-acid-500 focus:ring-1 focus:ring-acid-500/30
+           transition-all duration-200 text-sm;
+  }
+
+  .input-label {
+    @apply block text-xs font-medium text-ink-400 mb-1.5 uppercase tracking-wider;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply bg-acid-500 hover:bg-acid-400 text-ink-950 font-semibold px-5 py-2.5 rounded-xl
+           transition-all duration-200 text-sm flex items-center gap-2
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-ink-800 hover:bg-ink-700 text-ink-200 font-medium px-5 py-2.5 rounded-xl
+           border border-ink-700 transition-all duration-200 text-sm flex items-center gap-2
+           active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-coral-500/10 hover:bg-coral-500/20 text-coral-400 font-medium px-4 py-2 rounded-xl
+           border border-coral-500/20 transition-all duration-200 text-sm flex items-center gap-2
+           active:scale-95;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-active {
+    @apply badge bg-acid-500/10 text-acid-500;
+  }
+
+  .badge-inactive {
+    @apply badge bg-ink-700 text-ink-400;
+  }
+
+  .badge-graduated {
+    @apply badge bg-sky-500/10 text-sky-400;
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    @apply bg-gradient-to-r from-ink-800 via-ink-700 to-ink-800 rounded-lg animate-shimmer;
+    background-size: 200% 100%;
+  }
+
+  /* Grade colors */
+  .grade-a { @apply text-acid-500; }
+  .grade-b { @apply text-sky-400; }
+  .grade-c { @apply text-yellow-400; }
+  .grade-d { @apply text-orange-400; }
+  .grade-f { @apply text-coral-400; }
+}
+
+/* Table styles */
+.data-table {
+  @apply w-full text-sm;
+}
+
+.data-table thead tr {
+  @apply border-b border-ink-800;
+}
+
+.data-table thead th {
+  @apply px-4 py-3 text-left text-xs font-semibold text-ink-500 uppercase tracking-wider;
+}
+
+.data-table tbody tr {
+  @apply border-b border-ink-800/50 transition-colors duration-150 hover:bg-ink-800/30;
+}
+
+.data-table tbody td {
+  @apply px-4 py-3.5 text-ink-200;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.modal-panel {
+  @apply bg-ink-900 border border-ink-700 rounded-2xl w-full max-w-lg shadow-2xl;
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* Page transitions */
+.page-enter {
+  animation: slideIn 0.25s ease-out;
+}
+
+/* Stat number */
+.stat-number {
+  @apply font-display text-3xl font-bold text-ink-50;
+}
+
+/* Sidebar nav item */
+.nav-item {
+  @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-ink-400
+         hover:text-ink-100 hover:bg-ink-800 transition-all duration-150 cursor-pointer;
+}
+
+.nav-item.active {
+  @apply bg-acid-500/10 text-acid-400 hover:bg-acid-500/15;
+}
